@@ -2,8 +2,8 @@
 name: create-story-outlines-from-epic
 description:
   Narrow a big epic (from create-epic or another source) down to a few shallow
-  story-outline stubs you'll work on now, written to outlines/<epic>/ as small,
-  self-contained starting points for create-story. Proposes the epic's parts,
+  story-outline stubs you'll work on now, written to a per-epic subfolder of
+  outlines/ as small, self-contained starting points for create-story. Proposes the epic's parts,
   lets the user pick one part (or name their own), drafts a slate of
   vertical-slice outlines, prunes together, and blocks the write until each is a
   vertical, epic-traceable, still-shallow, refinable slice with the first slice
