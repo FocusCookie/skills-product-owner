@@ -137,7 +137,9 @@ optional sections that would be empty:
 
 ## Metadata (for Jira)
 
-- Layer: <sensors | dali | modbus | core>
+- Layer: <digital inputs | analog inputs | digital output | dali | modbus | core
+  | events | operations | alarms>
+- Core Version: <1 | 2 | Eco | Alle>
 - Affects version:
 - Labels:
 - Priority:

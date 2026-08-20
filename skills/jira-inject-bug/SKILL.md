@@ -35,7 +35,7 @@ Invocation: `/jira-inject-bug @path/to/bug.md [to project XYZ] [related to KEY]`
 
 - Recognize both English and German section/label names **case-insensitively**,
   ignoring an optional `(for Jira)`/`(für Jira)` suffix: `Metadata|Metadaten`,
-  `Environment|Umgebung`, `Layer|Ebene`,
+  `Environment|Umgebung`, `Core Version|Core Version`, `Layer|Ebene`,
   `Steps to reproduce|Schritte zur Reproduktion`,
   `Expected behavior|Erwartetes Verhalten`,
   `Actual behavior|Tatsächliches Verhalten`,
@@ -69,16 +69,16 @@ Pull these out for step 7, but **leave them in the description body too**:
 
 ### 5. Resolve project (always ask / confirm)
 
-**Never inject into a project the user hasn't confirmed this run.** Determine the
-target project this way:
+**Never inject into a project the user hasn't confirmed this run.** Determine
+the target project this way:
 
 - If a project (key or name) was named in the invocation → resolve via
   `getVisibleJiraProjects(action: "create", searchString: ...)`, then **show the
-  resolved `KEY — Name` and ask the user to confirm** ("Inject into KEY — Name?").
-  Disambiguate if several match.
-- If none was named → call `getVisibleJiraProjects(action: "create")`, present the
-  list as `KEY — Name`, and **ask the user which project** (one question at a
-  time). Do not guess or default.
+  resolved `KEY — Name` and ask the user to confirm** ("Inject into KEY —
+  Name?"). Disambiguate if several match.
+- If none was named → call `getVisibleJiraProjects(action: "create")`, present
+  the list as `KEY — Name`, and **ask the user which project** (one question at
+  a time). Do not guess or default.
 - Only offer projects where the user can create issues **and** that expose a
   **Bug** issue type.
 - Carry the confirmed project into the step-10 preview so it's visible again
